@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogos Digitaliza</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fdfdfd;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(to right, #000000, #434343);
+      color: #fff;
+      padding: 2rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin: 0;
+    }
+    .catalogo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+    .producto {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 1rem;
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .producto:hover {
+      transform: scale(1.03);
+    }
+    .producto img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .producto h3 {
+      margin: 0.5rem 0 0.2rem;
+      font-size: 1.2rem;
+    }
+    .producto p {
+      margin: 0.2rem 0;
+      font-size: 0.95rem;
+    }
+    .producto button {
+      margin-top: 0.5rem;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #carrito {
+      padding: 2rem;
+      background-color: #f0f0f0;
+      text-align: center;
+    }
+    #carrito h2 {
+      margin-bottom: 1rem;
+    }
+    #carrito ul {
+      list-style: none;
+      padding: 0;
+    }
+    #carrito li {
+      margin: 0.5rem 0;
+    }
+    input, textarea {
+      padding: 0.5rem;
+      margin: 0.5rem;
+      width: 250px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    #enviar {
+      background-color: green;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+    #admin {
+      padding: 2rem;
+      background-color: #fafafa;
+    }
+    #admin h2, #admin h3 {
+      text-align: center;
+    }
+    #admin form {
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    hr {
+      margin: 2rem 0;
+      border: none;
+      border-top: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Catálogos Digitaliza</h1>
+    <p>Explora productos, agrégalos a tu cesta y ordena por WhatsApp</p>
+  </header>
+
+  <section class="catalogo">
+    <div class="producto">
+      <img src="https://via.placeholder.com/300x200" alt="Camisa Tropical" />
+      <h3>Camisa Tropical</h3>
+      <p>Precio: $25</p>
+      <p>Tallas: S, M, L</p>
+      <button onclick="agregarAlCarrito('Camisa Tropical - $25')">Agregar a la cesta</button>
+    </div>
+    <div class="producto">
+      <img src="https://via.placeholder.com/300x200" alt="Crema Belle Nuit" />
+      <h3>Crema Belle Nuit</h3>
+      <p>Precio: $15</p>
+      <p>Presentación: 250ml</p>
+      <button onclick="agregarAlCarrito('Crema Belle Nuit - $15')">Agregar a la cesta</button>
+    </div>
+  </section>
+
+  <section id="carrito">
+    <h2>Tu Cesta</h2>
+    <ul id="listaCarrito"></ul>
+    <input type="text" id="nombre" placeholder="Tu nombre" required />
+    <input type="text" id="celular" placeholder="Tu celular" required />
+    <br />
+    <button id="enviar" onclick="enviarWhatsApp()">Enviar pedido por WhatsApp</button>
+  </section>
+
+  <section id="admin">
+    <h2>Panel de Administración</h2>
+    <p style="text-align:center;">Aquí puedes gestionar las tiendas, productos, imágenes y precios.</p>
+
+    <form>
+      <h3>Agregar nueva tienda</h3>
+      <input type="text" placeholder="Nombre de la tienda" required />
+      <input type="text" placeholder="Categoría (ropa, belleza, bebidas...)" />
+      <textarea placeholder="Descripción de la tienda" rows="3"></textarea>
+      <button type="submit">Guardar tienda</button>
+    </form>
+
+    <hr />
+
+    <form>
+      <h3>Agregar producto a una tienda</h3>
+      <input type="text" placeholder="Nombre del producto" required />
+      <input type="text" placeholder="Precio" required />
+      <input type="text" placeholder="Tallas o presentación" />
+      <input type="text" placeholder="Nombre de la tienda" required />
+      <input type="text" placeholder="URL de la imagen del producto" />
+      <textarea placeholder="Descripción del producto" rows="3"></textarea>
+      <button type="submit">Agregar producto</button>
+    </form>
+
+    <hr />
+
+    <form>
+      <h3>Editar datos de contacto</h3>
+      <input type="text" placeholder="Correo o WhatsApp de contacto" />
+      <textarea placeholder="Mensaje de bienvenida o instrucciones para los negocios" rows="3"></textarea>
+      <button type="submit">Actualizar contacto</button>
+    </form>
+  </section>
+
+  <script>
+    let carrito = [];
+
+    function agregarAlCarrito(producto) {
+      carrito.push(producto);
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const lista = document.getElementById('listaCarrito');
+      lista.innerHTML = '';
+      carrito.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        lista.appendChild(li);
+      });
+    }
+
+    function enviarWhatsApp() {
+      const nombre = document.getElementById('nombre').value;
+      const celular = document.getElementById('celular').value;
+      if (!nombre || !celular || carrito.length === 0) {
+        alert('Completa tus datos y agrega al menos un producto.');
+        return;
+      }
+      const mensaje = `Hola, soy ${nombre} (${celular}). Quiero ordenar:\n\n` + carrito.join('\n');
+      const numeroVendedor = '5351234567'; // ← Cambia esto por el número del vendedor
+      const url = `https://wa.me/${numeroVendedor}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>
